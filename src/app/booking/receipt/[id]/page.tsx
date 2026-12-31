@@ -43,10 +43,8 @@ export default function ReceiptPage() {
         const supabase = createClient(supabaseUrl, supabaseKey)
 
         const { data, error } = await supabase
-          .from("bookings")
-          .select("*")
-          .eq("id", id)
-          .single()
+          .rpc("get_booking", { booking_id: id })
+          .single<any>()
 
         if (error) throw error
 

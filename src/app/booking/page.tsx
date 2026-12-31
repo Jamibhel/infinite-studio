@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 import { generateMetadata, STUDIO_SEO } from "@/lib/metadata"
 import { BookingContent } from "@/components/BookingContent"
 
@@ -16,5 +17,9 @@ export const metadata: Metadata = generateMetadata({
 })
 
 export default function BookingPage() {
-  return <BookingContent />
+  return (
+    <Suspense>
+      <BookingContent />
+    </Suspense>
+  )
 }

@@ -235,7 +235,9 @@ Please confirm availability and final pricing.
         process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ""
       )
 
+      const newBookingId = crypto.randomUUID()
       const bookingRecord = {
+        id: newBookingId,
         name: data.name,
         email: data.email,
         phone: data.phone,
@@ -250,16 +252,14 @@ Please confirm availability and final pricing.
         created_at: new Date().toISOString(),
       }
 
-      const { data: inserted, error: dbError } = await supabase.from("bookings").insert([bookingRecord]).select().single()
+      const { error: dbError } = await supabase.from("bookings").insert([bookingRecord])
       if (dbError) {
         console.error("Booking save error:", dbError.message)
         toast.error("Booking failed to save in system. Please try again or contact admin.")
         return
       } else {
         toast.success("Booking confirmed and saved!")
-        if (inserted) {
-          setBookingId(inserted.id)
-        }
+        setBookingId(newBookingId)
       }
 
       setStep(5) // Show Success Screen

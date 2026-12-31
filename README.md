@@ -82,53 +82,11 @@ infinite-studio/
 - Film Grain Overlay: Subtle analog texture overlay
 - Custom Cursor: Gold circle that expands on hover
 
-## 🗄️ Supabase Schema
+## 🗄️ Supabase
 
-### Tables
+Tables: `bookings`, `spaces`, `site_config`, `gallery_metadata`. Storage buckets: `gallery`, `space-images`.
 
-#### `bookings`
-```sql
-id (UUID, PK)
-created_at (timestamp)
-name (text)
-email (text)
-phone (text)
-spaces (text[])
-preferred_date (date)
-preferred_time (time)
-status (text: pending, confirmed, completed)
-group_size (int)
-notes (text)
-```
-
-#### `spaces`
-```sql
-id (UUID, PK)
-name (text)
-mood_tag (text)
-description (text)
-cover_image_url (text)
-gallery_images (text[])
-is_active (boolean)
-sort_order (int)
-created_at (timestamp)
-```
-
-#### `site_config`
-```sql
-id (UUID, PK)
-key (text, unique)
-value (text)
-```
-
-### Storage Buckets
-- `studio-media`: Gallery and space images
-  - Row Level Security: Public read, authenticated write
-
-### Row Level Security
-- Bookings: Users can only read their own bookings (via email), admins can manage all
-- Spaces: Public read access
-- Site Config: Public read access
+Access rules are in `supabase/`. The public can read site content and create bookings; only signed-in users can read or change bookings and manage content. Keep public sign-ups disabled, because every signed-in user is an admin.
 
 ## 🔧 Installation & Setup
 
@@ -147,10 +105,10 @@ npm install
 ### 2. Configure Supabase
 
 1. Create a new project on [supabase.com](https://supabase.com)
-2. Create the tables as per schema above
+2. Create the tables listed above
 3. Set up authentication (Email provider recommended)
-4. Create storage bucket `studio-media`
-5. Configure Row Level Security policies
+4. Create the storage buckets listed above
+5. Run the scripts in `supabase/` in order
 
 ### 3. Environment Variables
 
@@ -165,7 +123,6 @@ Update with your Supabase credentials:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_ANON_KEY
-SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
 NEXT_PUBLIC_CALENDLY_URL=your_calendly_url
 NEXT_PUBLIC_WHATSAPP_NUMBER=2347000000000
 ```
@@ -339,7 +296,6 @@ vercel
 Add to your hosting platform's environment settings:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
 - Other config variables
 
 ## 📞 Support & Contact
