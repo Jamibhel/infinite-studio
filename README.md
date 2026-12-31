@@ -86,7 +86,7 @@ infinite-studio/
 
 Tables: `bookings`, `spaces`, `site_config`, `gallery_metadata`. Storage buckets: `gallery`, `space-images`.
 
-Access rules are in `supabase/`. The public can read site content and create bookings; only signed-in users can read or change bookings and manage content. Keep public sign-ups disabled, because every signed-in user is an admin.
+Access rules are in `supabase/`. The public can read site content and create bookings; only admins (emails listed in the `admin_emails` table) can read or change bookings and manage content.
 
 ## 🔧 Installation & Setup
 
